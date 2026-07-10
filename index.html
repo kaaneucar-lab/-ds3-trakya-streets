@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">
+<title>DS3: Trakya Streets</title>
+<style>
+html,body{margin:0;overflow:hidden;background:#222;font-family:Arial}
+canvas{display:block;background:#6abf69}
+#hud{position:fixed;top:10px;left:10px;color:#fff;font-weight:bold}
+#controls{position:fixed;left:20px;bottom:20px}
+.btn{width:64px;height:64px;border:none;border-radius:50%;margin:4px;
+background:rgba(255,255,255,.35);font-size:28px}
+</style>
+</head>
+<body>
+<div id="hud">💰 <span id="money">0</span> TL<br>📦 <span id="score">0</span></div>
+<canvas id="game"></canvas>
+<div id="controls">
+<div><button class="btn" id="up">▲</button></div>
+<div><button class="btn" id="left">◀</button><button class="btn" id="right">▶</button></div>
+<div><button class="btn" id="down">▼</button></div>
+</div>
+<script>
+const canvas=document.getElementById("game"),ctx=canvas.getContext("2d");
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resize();addEventListener("resize",resize);
+const car={x:120,y:120,a:0,v:0};
+const keys={};
+let money=0,score=0;
+let pkg={x:250,y:250};
+["up","down","left","right"].forEach(id=>{
+ const b=document.getElementById(id);
+ b.ontouchstart=b.onmousedown=e=>{e.preventDefault();keys[id]=true;}
+ b.ontouchend=b.onmouseup=b.onmouseleave=()=>keys[id]=false;
+});
+function spawn(){
+ pkg.x=40+Math.random()*(canvas.width-80);
+ pkg.y=40+Math.random()*(canvas.height-80);
+}
+const moneyEl=document.getElementById("money");
+const scoreEl=document.getElementById("score");
+function loop(){
+ if(keys.up)car.v=Math.min(car.v+0.08,3.5);
+ if(keys.down)car.v=Math.max(car.v-0.08,-1.5);
+ car.v*=0.98;
+ if(keys.left)car.a-=0.05;
+ if(keys.right)car.a+=0.05;
+ car.x+=Math.cos(car.a)*car.v;
+ car.y+=Math.sin(car.a)*car.v;
+ car.x=Math.max(15,Math.min(canvas.width-15,car.x));
+ car.y=Math.max(15,Math.min(canvas.height-15,car.y));
+ if(Math.hypot(car.x-pkg.x,car.y-pkg.y)<22){
+   money+=100;score++;
+   moneyEl.textContent=money;
+   scoreEl.textContent=score;
+   spawn();
+ }
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle="#777";
+ for(let i=0;i<canvas.height;i+=100){ctx.fillRect(0,i+45,canvas.width,10);}
+ ctx.fillStyle="gold";
+ ctx.beginPath();ctx.arc(pkg.x,pkg.y,10,0,Math.PI*2);ctx.fill();
+ ctx.save();
+ ctx.translate(car.x,car.y);
+ ctx.rotate(car.a);
+ ctx.fillStyle="white";
+ ctx.fillRect(-15,-8,30,16);
+ ctx.fillStyle="black";
+ ctx.fillRect(9,-4,4,8);
+ ctx.restore();
+ requestAnimationFrame(loop);
+}
+spawn();
+loop();
+</script>
+</body>
+</html>
