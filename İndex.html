@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS3: Trakya Streets</title>
+
+<style>
+body{
+margin:0;
+background:#1f1f1f;
+font-family:Arial;
+color:white;
+text-align:center;
+overflow:hidden;
+}
+
+#game{
+width:100vw;
+height:100vh;
+background:linear-gradient(#6dc96d,#53a653);
+position:relative;
+}
+
+#car{
+position:absolute;
+width:40px;
+height:70px;
+background:white;
+border-radius:8px;
+left:50%;
+bottom:100px;
+transform:translateX(-50%);
+transition:.05s;
+}
+
+button{
+position:absolute;
+bottom:30px;
+width:70px;
+height:70px;
+border-radius:50%;
+border:none;
+font-size:30px;
+background:#ffffff55;
+color:white;
+}
+
+#left{left:30px;}
+#right{left:120px;}
+
+h1{
+position:absolute;
+top:20px;
+width:100%;
+margin:0;
+}
+</style>
+</head>
+
+<body>
+
+<div id="game">
+
+<h1>🚗 DS3: Trakya Streets</h1>
+
+<div id="car"></div>
+
+<button id="left">◀</button>
+<button id="right">▶</button>
+
+</div>
+
+<script>
+
+let car=document.getElementById("car");
+
+let x=window.innerWidth/2;
+
+left.onclick=()=>{
+x-=20;
+car.style.left=x+"px";
+}
+
+right.onclick=()=>{
+x+=20;
+car.style.left=x+"px";
+}
+
+</script>
+
+</body>
+</html>
